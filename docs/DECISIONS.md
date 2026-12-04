@@ -107,3 +107,9 @@ Newest first. Each entry: what was decided, why, and what was rejected. These ar
 
 **What:** `firebase.json` and `.firebaserc` are in place for Firebase Hosting (`tidymate-ce977.web.app`). Deploy is manual (`npx firebase-tools deploy`). No redirect from GitHub Pages yet.
 **Why:** a redirect before the new site exists would break the live link. A GitHub Action deploy needs a service-account secret; not worth it yet.
+
+## 2026-12-04: Portfolio case study approach
+
+**What:** the case study follows the section rhythm of a short reference (background, approach, research, deliverables, takeaways) inside the existing portfolio template, adding a demo phone mock-up, an AI and toolkit section and a promo video. Plan: `docs/PLAN-case-study.md`. Design tokens are built before it is written. It publishes without user testing, with testing listed as next.
+**Why:** short, evidence-led pages get read; claims about the design system have to be true.
+**Rejected:** claiming shadcn or MUI (neither is used); rebuilding the app in React just to claim them; embedding the live app (visitors would create real accounts and data).
