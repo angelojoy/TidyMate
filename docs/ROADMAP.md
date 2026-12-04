@@ -27,10 +27,10 @@ You learn: how motion changes the feel of an app, and how to keep it from distra
 
 ## Phase 2: Design tokens
 
-- [ ] Token file in code: colour, type, spacing, radius, shadow, motion
-- [ ] Two layers: raw values (primitives) and named roles (semantic tokens)
-- [ ] Same tokens created as Figma variables in a new Figma file
-- [ ] `DESIGN.md` written
+- [x] Token file in code: colour, type, spacing, radius, shadow, motion (`tokens.css`)
+- [x] Two layers: raw values (primitives) and named roles (semantic tokens)
+- [x] Same tokens created as Figma variables in a new Figma file (motion stays in code)
+- [x] `DESIGN.md` written, including a component inventory
 
 You learn: what tokens and variables are, why there are two layers, how code and Figma stay in step.
 

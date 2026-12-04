@@ -60,3 +60,5 @@ Plain-language definitions of terms used in this project. Added to as new terms 
 **Security rules:** the server-side checks in `firebase/firestore.rules` that decide who may read or write each document. The app code cannot bypass them.
 
 **Invite code:** a secret 20-character string in the invite link. Whoever has the current code can join the house; resetting it cancels the old link.
+
+**Primitive token:** a raw value with a plain name, such as cobalt 600. **Semantic token:** a name for a job, such as primary, that points at a primitive.

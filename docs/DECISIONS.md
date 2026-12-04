@@ -113,3 +113,9 @@ Newest first. Each entry: what was decided, why, and what was rejected. These ar
 **What:** the case study follows the section rhythm of a short reference (background, approach, research, deliverables, takeaways) inside the existing portfolio template, adding a demo phone mock-up, an AI and toolkit section and a promo video. Plan: `docs/PLAN-case-study.md`. Design tokens are built before it is written. It publishes without user testing, with testing listed as next.
 **Why:** short, evidence-led pages get read; claims about the design system have to be true.
 **Rejected:** claiming shadcn or MUI (neither is used); rebuilding the app in React just to claim them; embedding the live app (visitors would create real accounts and data).
+
+## 2026-12-04: Design tokens in two layers
+
+**What:** `tokens.css` holds primitives and semantic tokens; the app uses only semantic ones. Colour roles are named the way MUI names its palette; components are documented in `DESIGN.md` the way shadcn/ui documents them. Neither library is used. Mirrored as Figma variables and shadow styles.
+**Why:** one place to change a value, the same names in design and code, and familiar naming that a developer can read.
+**Rejected:** a single flat list of colours (no room for a second theme); installing MUI or shadcn (needs React and a build step); redesigning while tokenising (the styles resolve to exactly the same values as before, so any later visual change is deliberate).
