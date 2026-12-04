@@ -52,20 +52,23 @@ Your SkyRay write-up is long and detailed. TidyMate should be shorter, like the 
 
 A **demo copy** of the app: sample house and names, no sign-in, nothing saved to the cloud, "Reset demo" button. Shown in a phone frame on desktop and full width on phones, loaded only when tapped. Visitors never create real accounts or junk data.
 
-## 6. Promo video
+## 6. Promo video (matched to `trace-promo-v3.mp4`)
 
-Built as code from the real app screens (no AI video generator). About 20 seconds, 4:5 (1080×1350) for LinkedIn and 16:9 for the case study. Readable with sound off.
+**What Trace does:** 20 seconds, 1080×1920 (9:16), 24 fps, no audio track. Opens on a question that sharpens in from blur. One small square travels between shots over a faint pixel field. Each shot is one large rounded card holding real app UI, a tiny spaced label with a step counter above, and one short sentence below. Shapes grow into the next shot. Ends on the app icon, name, a web address typing itself and a one-line footnote.
 
-| Time | Shot | On screen |
-|---|---|---|
-| 0–3s | Question pops in among bubbles | "Whose turn is it?" |
-| 3–6s | Phone rises, chore list | "Everyone sees it" |
-| 6–10s | Finger ticks a chore, bubbles fizz | "One tap" |
-| 10–13s | Handoff card | "Next up: Priya" |
-| 13–16s | Invite link, housemate joins | "One link. No download" |
-| 16–20s | End card | "Track the chores, spare the drama!" + angelojoy.com |
+**TidyMate version:** same skeleton, our look. White ground, our cobalt and type, the app's bubbles in place of pixels, and one travelling bubble that becomes the tick. Built as code from real app screens, no AI video generator.
 
-Also: LinkedIn post text and a cover frame.
+| Time | Shot | Label | Caption |
+|---|---|---|---|
+| 0–3s | Question sharpens in, one bubble drifting | | "Whose turn is it?" |
+| 3–5s | Bubble grows into the card, welcome screen | TIDY MATE | "No more guessing." |
+| 5–8s | Chore list | TODAY · 01 / 03 | "See what needs doing." |
+| 8–11s | Tick pressed, bubbles fizz | DONE · 02 / 03 | "One tap." |
+| 11–14s | Handoff card, next person | NEXT UP · 03 / 03 | "The app tells Priya." |
+| 14–16s | Activity list filling | ACTIVITY | "Nobody has to ask." |
+| 16–20s | Icon, name, web address types in | footnote: FREE · NO DOWNLOAD · TEST VERSION | |
+
+Silent like Trace, so it reads on LinkedIn with sound off. The same 9:16 file goes in the case study. Also: LinkedIn post text and a cover frame.
 
 ## 7. Gaps to be honest about
 
@@ -77,7 +80,7 @@ Also: LinkedIn post text and a cover frame.
 ## Decisions (answered 2026-12-04)
 
 - **Design system:** build TidyMate's own tokens and palette first, with colour roles named the way MUI does it and components documented the way shadcn does it, plus Figma variables. The case study says "informed by", never "built with".
-- **Video:** match the Trace video. **Waiting for the file or link.** The section 6 storyboard is a placeholder until then.
+- **Video:** match the Trace video (received 2026-12-04, analysed in section 6).
 - **Testing:** publish without user testing, listed honestly as the next step.
 - **Mock-up:** demo copy with sample data.
 
@@ -94,6 +97,5 @@ Also: LinkedIn post text and a cover frame.
 
 ## 9. Still open
 
-1. The Trace video file or link.
-2. Position in the work list: proposed first, before SkyRay.
-3. This plan is committed locally only. Pushing makes it public in the TidyMate repository.
+1. Position in the work list: proposed first, before SkyRay.
+2. This plan is committed locally only. Pushing makes it public in the TidyMate repository.
