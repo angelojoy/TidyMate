@@ -119,3 +119,9 @@ Newest first. Each entry: what was decided, why, and what was rejected. These ar
 **What:** `tokens.css` holds primitives and semantic tokens; the app uses only semantic ones. Colour roles are named the way MUI names its palette; components are documented in `DESIGN.md` the way shadcn/ui documents them. Neither library is used. Mirrored as Figma variables and shadow styles.
 **Why:** one place to change a value, the same names in design and code, and familiar naming that a developer can read.
 **Rejected:** a single flat list of colours (no room for a second theme); installing MUI or shadcn (needs React and a build step); redesigning while tokenising (the styles resolve to exactly the same values as before, so any later visual change is deliberate).
+
+## 2026-12-10: Demo mode inside the real app (`?demo`)
+
+**What:** adding `?demo` to the address opens a sample house (Maple Street: Alex, Priya, Sam). No sign-in, no Firebase connection, nothing read from or saved to the device. The House tab swaps account settings for a "Reset demo" button.
+**Why:** portfolio visitors can try the app without creating accounts or data, and it can never drift from the real app because it is the same file.
+**Rejected:** a separate copy of the app (two files to keep in step); embedding the live app (real accounts and real data); screen recordings only (not interactive).

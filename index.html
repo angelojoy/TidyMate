@@ -229,6 +229,9 @@ nav{border-top:1.5px solid var(--color-text-primary)}
 (function(){
 'use strict';
 var KEY='tidymate.v2', MAX=4;
+/* ?demo = a sample house for the portfolio: no sign-in, nothing read from or saved to this device or the cloud */
+var DEMO=new URLSearchParams(location.search).has('demo'), APP_URL='https://tidymate-ce977.web.app/';
+if(DEMO)window.Cloud={user:function(){return{uid:'demo',guest:false,google:false}}};
 var COLORS=['var(--color-avatar-1)','var(--color-avatar-2)','var(--color-avatar-3)','var(--color-avatar-4)'];
 var STARTERS=['Vacuum the house','Clean washroom','Clean fridge','Take out bins','Wipe kitchen','Mop floors','Laundry','Water plants'];
 var REPEATS=[[0,'Once'],[7,'Weekly'],[14,'Every 2 weeks'],[30,'Monthly']];
@@ -291,8 +294,16 @@ function clean(s,n){return String(s==null?'':s).trim().slice(0,n||40)}
 function who(id){return id===state.me?'You':member(id).name}
 
 /* ---------- storage: this device first, then synced to the cloud ---------- */
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY));return valid(s)?s:null}catch(e){return null}}
-function localSave(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function demoState(){
+  var chore=function(id,title,who,days,repeat){return{id:id,title:title,who:who,due:addDays(today(),days),repeat:repeat,rotate:true}};
+  var done=function(id,title,who,hours){return{id:id,title:title,who:who,at:Date.now()-hours*36e5,late:false}};
+  return{v:2,id:'demo',home:'Maple Street',me:'alex',ownerUid:'demo',memberUids:['demo'],inviteCode:'demo',streak:4,best:7,
+    members:[{id:'alex',name:'Alex',uid:'demo'},{id:'priya',name:'Priya'},{id:'sam',name:'Sam'}],
+    chores:[chore('c1','Vacuum the house','alex',0,7),chore('c2','Take out bins','sam',-1,7),chore('c3','Clean washroom','priya',1,7),chore('c4','Clean fridge','alex',3,14),chore('c5','Water plants','sam',4,7)],
+    log:[done('l1','Wipe kitchen','priya',3),done('l2','Laundry','sam',26),done('l3','Mop floors','alex',50),done('l4','Take out bins','priya',98)]};
+}
+function load(){if(DEMO)return demoState(); try{var s=JSON.parse(localStorage.getItem(KEY));return valid(s)?s:null}catch(e){return null}}
+function localSave(){if(DEMO)return; try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function save(){localSave(); pushCloud()}
 function valid(s){return !!(s&&typeof s.home==='string'&&Array.isArray(s.members)&&s.members.length&&Array.isArray(s.chores))}
 
@@ -312,7 +323,7 @@ function startListening(){
   if(!state||!cloudReady||!state.ownerUid||listening===state.id)return;
   listening=state.id; window.Cloud.listen(state.id,applyRemote,function(e){if(e.code==='permission-denied')lostHouse('You are no longer in this house.')});
 }
-function dropLocal(){window.Cloud&&window.Cloud.stop(); listening=null; clearTimeout(pushTimer); pushTimer=null; try{localStorage.removeItem(KEY)}catch(e){} state=null; ui.step=-1; ui.tab='today'; ui.sheet=null; ui.onb=freshOnb(); window.scrollTo(0,0)}
+function dropLocal(){if(DEMO)return; window.Cloud&&window.Cloud.stop(); listening=null; clearTimeout(pushTimer); pushTimer=null; try{localStorage.removeItem(KEY)}catch(e){} state=null; ui.step=-1; ui.tab='today'; ui.sheet=null; ui.onb=freshOnb(); window.scrollTo(0,0)}
 function lostHouse(msg){var id=state&&state.id; dropLocal(); if(id&&cu())window.Cloud.dropHouse(id).catch(function(){}); render(); toast(msg)}
 function applyRemote(d){
   if(!state)return;
@@ -340,7 +351,7 @@ function fromDoc(id,o){
     chores:o.chores.slice(0,60).map(function(c){return{id:clean(c.id,20)||uid(),title:clean(c.title,60)||'Chore',who:clean(c.who,20),
       due:/^\d{4}-\d\d-\d\d$/.test(c.due)?c.due:today(),repeat:[0,7,14,30].indexOf(c.repeat)>-1?c.repeat:0,rotate:!!c.rotate}})};
 }
-function inviteLink(){return location.origin+location.pathname+'#join='+state.inviteCode}
+function inviteLink(){if(DEMO)return APP_URL; return location.origin+location.pathname+'#join='+state.inviteCode}
 function inviteId(text){var m=/#join=([a-z0-9]{20})/.exec(String(text)); return m?m[1]:null}
 function oldLink(text){return /#house=[a-z0-9]{20}/.test(String(text))}
 var OLD_LINK='That link is from an older version of Tidy mate and no longer works. Ask your housemate to send a new one from the House tab.';
@@ -396,6 +407,7 @@ function afterAuth(){
   render();
 }
 function share(text,url){
+  if(DEMO){toast('Demo: the real app opens your share sheet here.');return}
   if(navigator.share){navigator.share({text:text,url:url}).catch(function(){});return}
   var full=text+' '+url;
   if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -536,12 +548,16 @@ function viewHome(){
       (m.id!==state.me&&(owner||!m.uid)?'<button class="link" data-a="rm-member" data-id="'+m.id+'" aria-label="Remove '+esc(m.name)+'">Remove</button>':'')+'</div>'}).join('')+'</div>'+
     (full?'<p class="sub" style="font-size:14.5px;margin:10px 2px 0">The house is full. Remove someone to add another person.</p>'
       :'<form data-f="member" class="inline" style="margin-top:10px"><input class="text" name="name" maxlength="24" placeholder="Add a housemate" autocomplete="off" aria-label="Housemate name"><button class="btn line">Add</button></form>')+
-    '<h2>Privacy</h2><div class="card pad note"><b>Only your house can see your house.</b><ul><li>Chores and first names are saved in the cloud so everyone in the house stays in step.</li><li>Google sign-in shares your name and email with us to recognise you. Housemates see only your first name.</li><li>A guest gets a random ID and no email.</li><li>No tracking, ads or analytics.</li><li>Only people with the invite link can join. '+(owner?'Reset the link below to cancel it.':'The owner can reset it.')+'</li></ul></div>'+
+    (DEMO?demoCard():'<h2>Privacy</h2><div class="card pad note"><b>Only your house can see your house.</b><ul><li>Chores and first names are saved in the cloud so everyone in the house stays in step.</li><li>Google sign-in shares your name and email with us to recognise you. Housemates see only your first name.</li><li>A guest gets a random ID and no email.</li><li>No tracking, ads or analytics.</li><li>Only people with the invite link can join. '+(owner?'Reset the link below to cancel it.':'The owner can reset it.')+'</li></ul></div>'+
     '<h2>Account</h2><div class="stack">'+
     (owner?'<button class="btn line" data-a="reset-invite">Reset invite link</button>':'')+
     (u&&u.google?'<button class="btn line" data-a="signout">Sign out</button>':'')+
     (owner?'<button class="btn danger" data-a="delete-house">Delete this house for everyone</button>':'<button class="btn danger" data-a="leave">Leave this house</button>')+
-    '<button class="btn danger" data-a="delete-account">Delete my account</button></div>';
+    '<button class="btn danger" data-a="delete-account">Delete my account</button></div>');
+}
+function demoCard(){
+  return '<h2>Demo</h2><div class="card pad note"><b>This is a sample house.</b> Tap anything. Nothing is saved.</div>'+
+    '<div class="stack" style="margin-top:var(--space-5)"><button class="btn line" data-a="reset-demo">Reset demo</button><a class="link" style="display:block;text-align:center" href="'+APP_URL+'" target="_blank" rel="noopener">Open the real app</a></div>';
 }
 function navBar(){
   function b(id,label,ic){return '<button data-a="tab" data-id="'+id+'"'+(ui.tab===id?' aria-current="page"':'')+'>'+icon(ic)+label+'</button>'}
@@ -611,6 +627,7 @@ function addMember(name){name=clean(name,24); if(!name)return;
   state.members.push({id:uid(),name:name}); save(); render()}
 
 var A={
+  'reset-demo':function(){if(!DEMO)return; state=demoState(); undoSnap=null; ui.tab='today'; ui.filter='all'; ui.sheet=null; $toast.className=''; window.scrollTo(0,0); render()},
   tab:function(id){ui.tab=id;window.scrollTo(0,0);render()},
   filter:function(id){ui.filter=id;render()},
   'retry-join':function(){var id=inviteId(location.hash)||inviteStart; if(!id){ui.joining=false;ui.joinErr='';render();return} ui.joinErr=''; render(); if(cloudReady)joinFromCode(id); else waitCloud()},
@@ -738,9 +755,9 @@ document.addEventListener('change',function(e){
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ui.sheet){ui.sheet=null;render()}});
 window.addEventListener('hashchange',function(){var id=inviteId(location.hash); if(id&&cloudReady&&!(state&&state.inviteCode===id))joinFromCode(id)});
 
-var inviteStart=inviteId(location.hash), cloudTimer=null;
+var inviteStart=DEMO?null:inviteId(location.hash), cloudTimer=null;
 if(inviteStart&&state&&state.inviteCode===inviteStart){inviteStart=null;clearHash()}
-if(!inviteStart&&oldLink(location.hash)){if(state)clearHash(); else{ui.joining=true; ui.joinErr=OLD_LINK}}
+if(!DEMO&&!inviteStart&&oldLink(location.hash)){if(state)clearHash(); else{ui.joining=true; ui.joinErr=OLD_LINK}}
 function waitCloud(){  // a slow or blocked connection (e.g. a chat app's in-app browser) must not leave a blank wait
   clearTimeout(cloudTimer);
   cloudTimer=setTimeout(function(){if(!cloudReady&&ui.joining&&!state&&!pending){ui.joinErr='Couldn\'t reach the house. Check your connection and try again.'; render()}},10000);
@@ -767,6 +784,7 @@ render();
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInAnonymously,GoogleAuthProvider,signInWithPopup,linkWithPopup,signInWithCredential,signOut,deleteUser} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {initializeFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,writeBatch,onSnapshot,serverTimestamp,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+if(!new URLSearchParams(location.search).has('demo')){
 const app=initializeApp({apiKey:"AIzaSyBhayhnK6LMHx42iLX6zUkyBBfTCdOK0qQ",authDomain:"tidymate-ce977.firebaseapp.com",projectId:"tidymate-ce977",storageBucket:"tidymate-ce977.firebasestorage.app",messagingSenderId:"593508604963",appId:"1:593508604963:web:2938e1063808563d0ca596"});
 const auth=getAuth(app), db=initializeFirestore(app,{experimentalAutoDetectLongPolling:true}), google=new GoogleAuthProvider();
 let cur=null, unsub=null, first=true;
@@ -809,6 +827,7 @@ window.Cloud={
   stop:()=>{unsub&&unsub(); unsub=null}
 };
 onAuthStateChanged(auth,u=>{cur=u; if(first){first=false; window.CloudReady=true; window.dispatchEvent(new Event('cloud-ready'))}},e=>{console.warn('Cloud auth failed',e.code); window.CloudFailed=true; window.dispatchEvent(new Event('cloud-failed'))});
+}
 </script>
 </body>
 </html>
