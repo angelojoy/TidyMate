@@ -6,8 +6,8 @@ Read this first each session. It exists so a new session can start working witho
 
 A shared chore tracker for housemates. Static web app (plain HTML, CSS, JavaScript, no build step), published with GitHub Pages from the `main` branch.
 
-- Live: https://angelojoywork-sys.github.io/TidyMate/
-- Repo: https://github.com/angelojoywork-sys/TidyMate
+- Live: https://angelojoy.github.io/TidyMate/
+- Repo: https://github.com/angelojoy/TidyMate
 
 ## The owner
 
