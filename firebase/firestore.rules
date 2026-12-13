@@ -8,7 +8,7 @@ service cloud.firestore {
     function validHouse(d) {
       return d.keys().hasOnly(['home','members','chores','log','streak','best','updated','ownerUid','memberUids','inviteCode','joinCode'])
         && d.home is string && d.home.size() <= 40
-        && d.members is list && d.members.size() >= 1 && d.members.size() <= 4
+        && d.members is list && d.members.size() >= 1 && d.members.size() <= 6
         && d.chores is list && d.chores.size() <= 60
         && d.log is list && d.log.size() <= 100
         && d.ownerUid is string

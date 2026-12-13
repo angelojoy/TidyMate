@@ -8,7 +8,7 @@
   --neutral-600:#5A5C6A; --neutral-900:#26262E; --neutral-950:#0B0B0F;
   --cobalt-50:#ECEEFF; --cobalt-100:#E6E9FC; --cobalt-300:#7C88F5; --cobalt-600:#3647F5; --cobalt-700:#2A3ADB; --cobalt-800:#1E2BB8;
   --yellow-300:#FFE66B; --red-50:#FDECE7; --red-600:#BF3516;
-  --orange-600:#D4521C; --pink-600:#D13A74; --green-700:#0F8A63;
+  --orange-600:#D4521C; --pink-600:#D13A74; --green-700:#0F8A63; --teal-700:#0E7C86; --purple-700:#6A3FC8;
 
   /* ---------- 2. semantic colour (roles named the way MUI names its palette) ---------- */
   --color-primary-main:var(--cobalt-600);
@@ -33,7 +33,7 @@
   --color-action-main:var(--neutral-950);      /* solid dark fills */
   --color-action-hover:var(--neutral-900);
   --color-backdrop:rgba(11,11,15,.45);
-  --color-avatar-1:var(--cobalt-600); --color-avatar-2:var(--orange-600); --color-avatar-3:var(--pink-600); --color-avatar-4:var(--green-700);
+  --color-avatar-1:var(--cobalt-600); --color-avatar-2:var(--orange-600); --color-avatar-3:var(--pink-600); --color-avatar-4:var(--green-700); --color-avatar-5:var(--teal-700); --color-avatar-6:var(--purple-700);
 
   /* ---------- type ---------- */
   --font-display:"Bricolage Grotesque",ui-rounded,system-ui,sans-serif;

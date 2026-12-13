@@ -228,7 +228,7 @@ nav{border-top:1.5px solid var(--color-text-primary)}
 <script>
 (function(){
 'use strict';
-var KEY='tidymate.v2', MAX=4;
+var KEY='tidymate.v2', MAX=6;
 /* ?demo = a sample house for the portfolio: no sign-in, nothing read from or saved to this device or the cloud */
 /* ?demo starts at Welcome so the whole flow can be tried; ?demo=house jumps straight into the sample house */
 var DEMO=new URLSearchParams(location.search).has('demo'), DEMO_HOUSE=new URLSearchParams(location.search).get('demo')==='house', APP_URL='https://tidymate-ce977.web.app/';
@@ -237,7 +237,7 @@ if(DEMO){var ok=function(v){return function(){return Promise.resolve(v)}};
   window.Cloud={user:function(){return{uid:'demo',guest:false,google:false}},create:ok(),push:ok(),addHouse:ok(),dropHouse:ok(),leave:ok(),stop:function(){},
     invite:ok({houseId:'demohouse',home:'Maple Street'}),join:ok(),
     get:function(){var d=demoState(); return Promise.resolve({home:d.home,members:[{id:'alex',name:'Alex',uid:'someone'},{id:'priya',name:'Priya'},{id:'sam',name:'Sam'}],chores:d.chores,log:d.log,streak:d.streak,best:d.best,ownerUid:'someone',memberUids:['someone','demo'],inviteCode:DEMO_CODE})}};}
-var COLORS=['var(--color-avatar-1)','var(--color-avatar-2)','var(--color-avatar-3)','var(--color-avatar-4)'];
+var COLORS=['var(--color-avatar-1)','var(--color-avatar-2)','var(--color-avatar-3)','var(--color-avatar-4)','var(--color-avatar-5)','var(--color-avatar-6)'];
 var STARTERS=['Vacuum the house','Clean washroom','Clean fridge','Take out bins','Wipe kitchen','Mop floors','Laundry','Water plants'];
 var REPEATS=[[0,'Once'],[7,'Weekly'],[14,'Every 2 weeks'],[30,'Monthly']];
 var $app=document.getElementById('app'), $toast=document.getElementById('toast');
@@ -255,6 +255,7 @@ var P={
   mop:'<path d="M12 3v10M8 13h8l1.500 7h-11zM10 16.500V20M14 16.500V20"/>',
   shirt:'<path d="M8.500 4L4 7l2 3.500 2-1V20h8V9.500l2 1L20 7l-4.500-3a3.500 3.500 0 0 1-7 0z"/>',
   plant:'<path d="M12 20v-8M12 12c0-3-2-5-5.500-5 0 3 2 5 5.500 5zM12 14c0-2.500 1.800-4.500 5-4.500 0 2.500-1.800 4.500-5 4.500zM8.500 20h7"/>',
+  swap:'<path d="M6 8h12l-3.500-3.500M18 16H6l3.500 3.500"/>',
   spark:'<path d="M12 4l1.800 5.200L19 11l-5.200 1.800L12 18l-1.800-5.200L5 11l5.200-1.800z"/>',
   flame:'<path d="M12 3c.5 3.500 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3.500 2-4.500.300 1.500 1 2.300 1.800 2.500C10.500 8.500 11 5.500 12 3z"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
@@ -591,6 +592,11 @@ function viewSheet(){
       '<div class="stack">'+(s.next&&s.next!==state.me?'<button class="btn blue" data-a="handoff">'+icon('send')+'Tell '+esc(member(s.next).name)+' they\'re up</button><button class="btn line" data-a="close">Done</button>'
         :'<button class="btn" data-a="close">Done</button>')+'</div>'+
       '<button class="link" data-a="undo" style="margin-top:6px">Undo, I tapped by mistake</button></div>';
+  }else if(s.type==='passed'){
+    inner='<div class="grab"></div><div class="cele"><h3>'+esc(s.title)+' passed on</h3><p>No awkward chat needed. Same due date, new person.</p>'+
+      '<div class="next">'+avatar(s.to)+'<div><b>Now with '+esc(member(s.to).name)+'</b><span>'+esc(dueLabel(s.due))+'</span></div></div>'+
+      '<div class="stack"><button class="btn blue" data-a="pass-tell">'+icon('send')+'Tell '+esc(member(s.to).name)+'</button><button class="btn line" data-a="close">Done</button></div>'+
+      '<button class="link" data-a="undo" style="margin-top:6px">Undo, I tapped by mistake</button></div>';
   }else if(s.type==='add'){
     var d=ui.draft;
     inner=head('New chore')+'<form data-f="add"><label class="f" for="title">What needs doing?</label><input class="text" id="title" name="title" data-c="title" maxlength="60" placeholder="e.g. Vacuum the house" value="'+esc(d.title)+'" autocomplete="off" required>'+
@@ -600,7 +606,8 @@ function viewSheet(){
     var c=chore(s.id); if(!c){ui.sheet=null;return ''}
     inner=head('Chore')+'<label class="f" for="title">Name</label><input class="text" id="title" data-c="title" maxlength="60" value="'+esc(c.title)+'" autocomplete="off">'+fields(c)+
       '<div class="stack" style="margin-top:26px"><button class="btn" data-a="done" data-id="'+c.id+'">'+icon('check')+'Mark done</button>'+
-      (c.who!==state.me?'<button class="btn line" data-a="nudge" data-id="'+c.id+'">'+icon('send')+'Nudge '+esc(member(c.who).name)+'</button>':'')+
+      (c.who!==state.me?'<button class="btn line" data-a="nudge" data-id="'+c.id+'">'+icon('send')+'Nudge '+esc(member(c.who).name)+'</button>'
+        :state.members.length>1?'<button class="btn line" data-a="pass" data-id="'+c.id+'">'+icon('swap')+'Pass my turn to '+esc(member(nextMember(c.who)).name)+'</button>':'')+
       '<button class="btn danger" data-a="delete" data-id="'+c.id+'">Delete chore</button></div>';
   }else{
     inner=head('Invite housemates')+'<p class="sub">Send this link in your group chat. Housemates open it, sign in with Google or as a guest, tap their name, and see the same chores. No download.</p>'+
@@ -680,6 +687,10 @@ var A={
   'set-rotate':function(){var t=target(); if(t)setField('rotate',!t.rotate)},
   tick:function(id,e,el){if(el.classList.contains('doing'))return; el.classList.add('doing'); fizz(el); el.closest('.row').classList.add('leaving'); setTimeout(function(){complete(id)},420)},
   done:function(id){complete(id)},
+  pass:function(id){var c=chore(id); if(!c||c.who!==state.me||state.members.length<2)return;
+    undoSnap=JSON.stringify(state); var to=nextMember(c.who); c.who=to; save(); ui.sheet={type:'passed',id:c.id,title:c.title,to:to,due:c.due}; render()},
+  'pass-tell':function(){var s=ui.sheet; if(!s||s.type!=='passed')return; var d=diff(s.due);
+    share('Hey '+member(s.to).name+', '+member(state.me).name+' passed "'+s.title+'" to you at '+state.home+' ('+(d<0?'it\'s overdue':d===0?'due today':'due '+dueLabel(s.due).toLowerCase())+'). Thanks for picking it up.',inviteLink())},
   handoff:function(){var s=ui.sheet; if(!s||!s.next)return;
     share(member(state.me).name+' just finished "'+s.title+'" at '+state.home+'. '+member(s.next).name+', you\'re up next ('+dueLabel(s.due).toLowerCase()+').',inviteLink())},
   'delete':function(id){undoSnap=JSON.stringify(state); var c=chore(id); state.chores=state.chores.filter(function(x){return x.id!==id}); save(); ui.sheet=null; render(); toast((c?c.title:'Chore')+' deleted',true)},

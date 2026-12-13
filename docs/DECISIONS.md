@@ -131,3 +131,10 @@ Newest first. Each entry: what was decided, why, and what was rejected. These ar
 **What:** `?demo` now opens the Welcome screen so visitors can try onboarding, creating a house, and joining by invite (a pre-filled sample link). Nothing is saved. `?demo=house` opens the sample house directly, for screenshots and the video.
 **Why:** the first demo opened inside a finished house, so onboarding, the part a case study most needs to show, could not be tried.
 **Rejected:** a separate onboarding-only demo (a second thing to keep in step).
+
+## 2026-12-13: Pass my turn, and houses of up to six
+
+**What:** on your own chore, "Pass my turn to <next in rotation>" moves it to them in one tap, with the due date unchanged. A confirmation offers a private message via the phone's share sheet ("Thanks for picking it up") and Undo. The house limit goes from four to six (two new avatar colours, teal and purple; security rules allow six members).
+**Why:** web research (`docs/RESEARCH.md`, round 2) found the best-supported gap is a kind way to say "it's your turn" and to say "I can't". Notifications make people defensive, and one developer's roommate-bot spec reached the same principles (private nudge, never shame the group, swap). TidyMate had the handoff but no way to pass. Four people was never researched; Irish house shares are often larger.
+**Rejected:** choosing the recipient each time (one more tap, and awkward choosing is the problem); posting to the group (shaming); forking an open-source app (they need a server).
+**Not yet proven:** no one has used it. The gap is from desk research only.

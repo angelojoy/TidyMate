@@ -27,7 +27,7 @@ Role names follow how **MUI** (a popular React component library) names its pale
 | `background-default` / `paper` / `subtle` | white, white, neutral 50 | Surfaces |
 | `divider`, `control-off` | neutral 200 / 300 | Lines, switched-off controls |
 | `action-main` / `hover` | neutral 950 / 900 | Solid dark fills |
-| `avatar-1` to `4` | cobalt, orange, pink, green | One per housemate |
+| `avatar-1` to `6` | cobalt, orange, pink, green, teal, purple | One per housemate (six, the house limit) |
 
 ## Type, space, radius
 
@@ -56,7 +56,8 @@ Documented the way **shadcn/ui** documents components (name, anatomy, variants, 
 | Tab bar `nav` | icon, label | three tabs | current, pressed |
 | Switch `.switch` | label, hint, track | one | on, off |
 | Streak sticker `.streak` | flame, count | active, `zero` | none |
-| Avatar `.av` | initial on colour | four colours | none |
+| Avatar `.av` | initial on colour | six colours | none |
+| Pass my turn (button in the chore sheet, and the "passed on" sheet) | swap icon, label naming the next person; confirmation with Tell and Undo | button, confirmation sheet | pressed |
 
 ## Rules
 

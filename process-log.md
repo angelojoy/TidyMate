@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-13 — 01 Research and 02 Gap (desk research only), then a feature
+- **What we did:** two rounds of web research (CSO survey, 8 competitor listings, open-source apps, MIT Technology Review, vendor blogs), then built "Pass my turn" and raised the house size to six.
+- **Why:** no interviews were possible, so the gap came from desk research, with strength noted per source.
+- **What we learned:** my first gap claim was wrong: competitors already remind people. The best-supported gap is a kind handoff, plus free and zero-setup for the whole house.
+- **Tools used / where AI helped (and what a human verified):** Claude searched and read pages; subagents read listings. The owner chose the feature and the house size. Nothing has been verified with real users.
+- **Artifacts saved in:** `docs/RESEARCH.md`, `docs/DECISIONS.md`
+
 ## 2026-12-10 — 08 Case study (interactive demo)
 - **What we did:** added a `?demo` sample house to the app.
 - **Why:** people reading the case study can try the product, not just look at it.

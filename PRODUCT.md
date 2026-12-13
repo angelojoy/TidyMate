@@ -20,7 +20,7 @@ The gap is communication, not motivation. People are willing; they just don't kn
 
 1. See at a glance what needs doing and whose turn it is.
 2. Log that a chore is done in one tap, and have the house know.
-3. Pass the turn to the next person without an awkward conversation.
+3. Pass the turn to the next person without an awkward conversation: when you finish a chore, and when you cannot do it ("Pass my turn").
 4. Keep some chores between two people (a couple taking turns on their own washroom or room). These are still visible to the house; they just rotate between fewer people.
 
 ## Design principles
@@ -44,7 +44,7 @@ Calm and playful. Plain words, short sentences, a little warmth. Says "Next up: 
 
 ## In scope now
 
-Chores with an owner, a due date and a repeat; taking turns among everyone or among chosen people; marking done with clear feedback and a handoff; a shared house streak; an activity log; invite by link; up to four people per house.
+Chores with an owner, a due date and a repeat; taking turns among everyone or among chosen people; marking done with clear feedback and a handoff; a shared house streak; an activity log; invite by link; up to six people per house, and passing your turn to the next person.
 
 ## Out of scope for now
 

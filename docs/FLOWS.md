@@ -36,3 +36,8 @@ Reopen with a saved house → Today. After clearing browser storage the phone fo
 - [ ] Airplane mode, tap link → "Couldn't reach the house", Try again works once online
 - [ ] Complete a chore on phone A, see it on phone B
 - [ ] Create a house from scratch at 375px width, no clipped text
+
+## 7. Pass my turn
+Start: a chore assigned to you, in a house of two or more. Open the chore → "Pass my turn to <next person>" → confirmation "Now with <name>" → Tell <name> (opens the share sheet with a private message) or Done. Undo is on the confirmation.
+Expect: the chore moves to the next person, due date unchanged. Nothing is posted to the group.
+Fails: single-person house (button hidden), someone else's chore (shows Nudge instead).
