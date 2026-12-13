@@ -230,8 +230,13 @@ nav{border-top:1.5px solid var(--color-text-primary)}
 'use strict';
 var KEY='tidymate.v2', MAX=4;
 /* ?demo = a sample house for the portfolio: no sign-in, nothing read from or saved to this device or the cloud */
-var DEMO=new URLSearchParams(location.search).has('demo'), APP_URL='https://tidymate-ce977.web.app/';
-if(DEMO)window.Cloud={user:function(){return{uid:'demo',guest:false,google:false}}};
+/* ?demo starts at Welcome so the whole flow can be tried; ?demo=house jumps straight into the sample house */
+var DEMO=new URLSearchParams(location.search).has('demo'), DEMO_HOUSE=new URLSearchParams(location.search).get('demo')==='house', APP_URL='https://tidymate-ce977.web.app/';
+var DEMO_CODE='demodemodemodemodemo';
+if(DEMO){var ok=function(v){return function(){return Promise.resolve(v)}};
+  window.Cloud={user:function(){return{uid:'demo',guest:false,google:false}},create:ok(),push:ok(),addHouse:ok(),dropHouse:ok(),leave:ok(),stop:function(){},
+    invite:ok({houseId:'demohouse',home:'Maple Street'}),join:ok(),
+    get:function(){var d=demoState(); return Promise.resolve({home:d.home,members:[{id:'alex',name:'Alex',uid:'someone'},{id:'priya',name:'Priya'},{id:'sam',name:'Sam'}],chores:d.chores,log:d.log,streak:d.streak,best:d.best,ownerUid:'someone',memberUids:['someone','demo'],inviteCode:DEMO_CODE})}};}
 var COLORS=['var(--color-avatar-1)','var(--color-avatar-2)','var(--color-avatar-3)','var(--color-avatar-4)'];
 var STARTERS=['Vacuum the house','Clean washroom','Clean fridge','Take out bins','Wipe kitchen','Mop floors','Laundry','Water plants'];
 var REPEATS=[[0,'Once'],[7,'Weekly'],[14,'Every 2 weeks'],[30,'Monthly']];
@@ -294,7 +299,7 @@ function clean(s,n){return String(s==null?'':s).trim().slice(0,n||40)}
 function who(id){return id===state.me?'You':member(id).name}
 
 /* ---------- storage: this device first, then synced to the cloud ---------- */
-function demoState(){
+function demoState(){ /* sample house */
   var chore=function(id,title,who,days,repeat){return{id:id,title:title,who:who,due:addDays(today(),days),repeat:repeat,rotate:true}};
   var done=function(id,title,who,hours){return{id:id,title:title,who:who,at:Date.now()-hours*36e5,late:false}};
   return{v:2,id:'demo',home:'Maple Street',me:'alex',ownerUid:'demo',memberUids:['demo'],inviteCode:'demo',streak:4,best:7,
@@ -302,7 +307,7 @@ function demoState(){
     chores:[chore('c1','Vacuum the house','alex',0,7),chore('c2','Take out bins','sam',-1,7),chore('c3','Clean washroom','priya',1,7),chore('c4','Clean fridge','alex',3,14),chore('c5','Water plants','sam',4,7)],
     log:[done('l1','Wipe kitchen','priya',3),done('l2','Laundry','sam',26),done('l3','Mop floors','alex',50),done('l4','Take out bins','priya',98)]};
 }
-function load(){if(DEMO)return demoState(); try{var s=JSON.parse(localStorage.getItem(KEY));return valid(s)?s:null}catch(e){return null}}
+function load(){if(DEMO)return DEMO_HOUSE?demoState():null; try{var s=JSON.parse(localStorage.getItem(KEY));return valid(s)?s:null}catch(e){return null}}
 function localSave(){if(DEMO)return; try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function save(){localSave(); pushCloud()}
 function valid(s){return !!(s&&typeof s.home==='string'&&Array.isArray(s.members)&&s.members.length&&Array.isArray(s.chores))}
@@ -351,7 +356,7 @@ function fromDoc(id,o){
     chores:o.chores.slice(0,60).map(function(c){return{id:clean(c.id,20)||uid(),title:clean(c.title,60)||'Chore',who:clean(c.who,20),
       due:/^\d{4}-\d\d-\d\d$/.test(c.due)?c.due:today(),repeat:[0,7,14,30].indexOf(c.repeat)>-1?c.repeat:0,rotate:!!c.rotate}})};
 }
-function inviteLink(){if(DEMO)return APP_URL; return location.origin+location.pathname+'#join='+state.inviteCode}
+function inviteLink(){if(DEMO)return APP_URL+'#join='+DEMO_CODE; return location.origin+location.pathname+'#join='+state.inviteCode}
 function inviteId(text){var m=/#join=([a-z0-9]{20})/.exec(String(text)); return m?m[1]:null}
 function oldLink(text){return /#house=[a-z0-9]{20}/.test(String(text))}
 var OLD_LINK='That link is from an older version of Tidy mate and no longer works. Ask your housemate to send a new one from the House tab.';
@@ -466,7 +471,7 @@ function viewJoining(){
 function viewPaste(){
   return bar()+'<section class="onb"><button class="back" data-a="step" data-id="-1">'+icon('back')+'Back</button>'+
     '<h1>Join your house</h1><p class="sub">Ask a housemate for the invite link. Tapping it opens the house straight away, or paste it here.</p>'+
-    '<form data-f="paste"><label class="f" for="pl">Invite link</label><input class="text" id="pl" name="link" placeholder="Paste the link" autocomplete="off" required>'+
+    '<form data-f="paste"><label class="f" for="pl">Invite link</label><input class="text" id="pl" name="link" placeholder="Paste the link"'+(DEMO?' value="'+APP_URL+'#join='+DEMO_CODE+'"':'')+' autocomplete="off" required>'+
     (ui.joinErr?'<p class="err" role="alert">'+esc(ui.joinErr)+'</p>':'')+
     '<div style="margin-top:20px"><button class="btn">Join house</button></div></form></section>';
 }
@@ -556,7 +561,7 @@ function viewHome(){
     '<button class="btn danger" data-a="delete-account">Delete my account</button></div>');
 }
 function demoCard(){
-  return '<h2>Demo</h2><div class="card pad note"><b>This is a sample house.</b> Tap anything. Nothing is saved.</div>'+
+  return '<h2>Demo</h2><div class="card pad note"><b>This is a demo.</b> Tap anything. Nothing is saved.</div>'+
     '<div class="stack" style="margin-top:var(--space-5)"><button class="btn line" data-a="reset-demo">Reset demo</button><a class="link" style="display:block;text-align:center" href="'+APP_URL+'" target="_blank" rel="noopener">Open the real app</a></div>';
 }
 function navBar(){
@@ -627,7 +632,7 @@ function addMember(name){name=clean(name,24); if(!name)return;
   state.members.push({id:uid(),name:name}); save(); render()}
 
 var A={
-  'reset-demo':function(){if(!DEMO)return; state=demoState(); undoSnap=null; ui.tab='today'; ui.filter='all'; ui.sheet=null; $toast.className=''; window.scrollTo(0,0); render()},
+  'reset-demo':function(){if(!DEMO)return; state=DEMO_HOUSE?demoState():null; pending=null; undoSnap=null; ui.tab='today'; ui.filter='all'; ui.sheet=null; ui.step=-1; ui.joinErr=''; ui.onb=freshOnb(); $toast.className=''; window.scrollTo(0,0); render()},
   tab:function(id){ui.tab=id;window.scrollTo(0,0);render()},
   filter:function(id){ui.filter=id;render()},
   'retry-join':function(){var id=inviteId(location.hash)||inviteStart; if(!id){ui.joining=false;ui.joinErr='';render();return} ui.joinErr=''; render(); if(cloudReady)joinFromCode(id); else waitCloud()},

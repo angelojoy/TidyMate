@@ -125,3 +125,9 @@ Newest first. Each entry: what was decided, why, and what was rejected. These ar
 **What:** adding `?demo` to the address opens a sample house (Maple Street: Alex, Priya, Sam). No sign-in, no Firebase connection, nothing read from or saved to the device. The House tab swaps account settings for a "Reset demo" button.
 **Why:** portfolio visitors can try the app without creating accounts or data, and it can never drift from the real app because it is the same file.
 **Rejected:** a separate copy of the app (two files to keep in step); embedding the live app (real accounts and real data); screen recordings only (not interactive).
+
+## 2026-12-13: The demo starts at Welcome; `?demo=house` skips to the sample house
+
+**What:** `?demo` now opens the Welcome screen so visitors can try onboarding, creating a house, and joining by invite (a pre-filled sample link). Nothing is saved. `?demo=house` opens the sample house directly, for screenshots and the video.
+**Why:** the first demo opened inside a finished house, so onboarding, the part a case study most needs to show, could not be tried.
+**Rejected:** a separate onboarding-only demo (a second thing to keep in step).
