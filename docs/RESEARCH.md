@@ -133,3 +133,39 @@ This is unproven. It needs the interviews.
 ### Next
 - Interviews (5 people in Irish rented or student houses): how they agree chores now, which apps they have tried and why they stopped, whether paying or signing up was the reason, what happens when someone is "up".
 - Read 1 and 2 star reviews for Flatastic, Sweepy and WeDivvy to see why people stop.
+
+## 2026-12-13: Web research round 2, open source and why chore apps fail (no interviews)
+
+**Method:** 7 more searches and 6 full page reads, 2026-12-13. Reddit blocks the search tool, so no Reddit threads. Boards.ie returned nothing. Flatastic's review pages gave only 4 reviews. **Everything below is desk research. Strength is stated for each claim.**
+
+### Open-source chore apps (could we build on one?)
+
+| Project | What it is | Fit |
+|---|---|---|
+| [Donetick](https://github.com/donetick/donetick) | AGPLv3, 2.8k stars, 218 open issues. Rotation by "fewest completed", random or round-robin. Reminders via app, Telegram, Discord, Pushover. **Self-hosted with Docker**; no hosted option mentioned. iOS app is alpha. | Rich, but a student house cannot run a server. The README does not say who is told when a turn passes. |
+| HomeKeep, Oikos, OpenFamily, Kehrwoche, HomeHub | Self-hosted family or household organisers | Same: self-hosting needed, family-oriented |
+| [Roomie](https://github.com/NikolaBV/Roomie/issues/351), [roommate-ops](https://github.com/sudhersankv/roommate-ops/issues/57) | Small roommate projects with GitHub issues | Useful as design thinking, not as a base |
+
+**Read:** the open-source apps are mature on features but need a server, so none is usable by an ordinary house. Forking one would mean AGPL obligations and a different stack. **Recommendation: do not fork; borrow ideas.**
+
+### Why chore apps fail, with strength
+
+| Finding | Source | Strength |
+|---|---|---|
+| Apps put the burden on one person who sets up and nags; one user quit Cozi within a week for that reason. | [MIT Technology Review, 2022](https://www.technologyreview.com/2022/05/10/1051954/chore-apps/) (Basu; Gravell, Daminger) | Medium: journalism with named researchers. About couples and families, not housemates |
+| "People get defensive when they are notified of ways they are not being equal partners." Apps can become a management tool, not a partnership tool. | Same article (Wong; Mangino) | Medium, same limit |
+| Buy-in from the less-involved person is "the biggest hurdle". | Same (Daminger) | Medium |
+| A developer's spec for a roommate bot: nudges go **privately** to whoever's turn it is; never call out the group; never make anyone "the group mom"; "Swap this week" passes the turn and tells the next person. On awkwardness: "who takes the trash out was settled by whoever gave in first." | [Roomie #351](https://github.com/NikolaBV/Roomie/issues/351), [roommate-ops #57](https://github.com/sudhersankv/roommate-ops/issues/57), [#67](https://github.com/sudhersankv/roommate-ops/issues/67) | Weak: one developer's design opinion. But it reached the same principles as TidyMate independently |
+| Apps that "quietly hand someone else's missed chore to whoever logs in next breed resentment". Fairness by task count hides effort. | [Tidywell blog](https://tidywell-app.com/blog/roommate-chore-app-fair-share) | **Vendor marketing**, treat as a hypothesis |
+| "70% of users quit chore apps within 100 days." | [Nestify blog](https://heynestie.com/blog/why-chore-apps-fail-proactive-ai-solution), citing a JMIR meta-analysis | **Unverified vendor claim; do not use as a fact** |
+| Most requested open features in Donetick: update things on completion, repeat notifications until done, shared tasks anyone can finish. Counts are tiny (1 to 5). | [Donetick issues](https://github.com/donetick/donetick/issues) | Weak: a few self-hosters |
+
+### Candidate gaps, ranked by evidence
+
+1. **A kind way to say "it's your turn", and to say "I can't": pass or swap.** Evidence: notifications make people defensive (MIT); one developer's spec lands on private, non-shaming nudges and a swap; silent reassignment of missed chores is said to breed resentment (vendor). TidyMate already has a handoff message but **no pass-my-turn or swap**. Evidence: medium-weak, all from other people's design reasoning.
+2. **Zero-setup for the whole house.** Evidence: open-source options need Docker; three listings put inviting the house behind a trial or paid plan. Medium.
+3. **Visible contribution (effort, not task count).** Evidence: vendor claim only. Weak.
+
+### Not found
+
+Anything specific to **students or Irish house shares** beyond the CSO survey. Real user voices (Reddit, boards.ie, store reviews) could not be read. These need real people, later.
