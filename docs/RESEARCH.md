@@ -98,3 +98,38 @@ If true, TidyMate's difference is **the handoff**: finish a chore, the app tells
 2. **Read 1 and 2 star reviews** for the top apps.
 3. **5 short interviews** with people in Irish rented or student houses: how chores are agreed today, what they have tried, what stops it working, and what they say when it's someone's turn.
 4. Then write the problem statement.
+
+## 2026-12-13: Competitor feature check (8 App Store listings) and the gap, revised
+
+**Method:** the full App Store description, pricing and privacy label of 8 apps, read in full on 2026-12-13: Flatastic, Sweepy, WeDivvy, Besties, Chore Chores, Housy, BoBo, YurUp!. **Limit:** a listing is marketing text. "Not stated" does not mean the feature is missing. I did not install or use the apps, and did not read reviews.
+
+| App | Aimed at | Rotation | Tells people | Points / competition | Free tier and price | How a housemate joins |
+|---|---|---|---|---|---|---|
+| Flatastic (4.7, 337 ratings) | Roommates, families, couples | Automatic | Reminders "when their turn comes around" | Not stated ("without keeping score") | Free + IAP; $1.99 to $6.49/mo tiers | Not stated |
+| Sweepy (4.7, 11K) | Families, households | Distributes workload | Not stated | Leaderboard, game | Free + IAP; $3.99/mo | Not stated |
+| WeDivvy (4.3, 51) | Roommates, families | "Take turns" option | **Notified when a task is marked done, by whom** | Not stated | Free + IAP; **housemate plan $19.99/mo** | Not stated |
+| Besties (5.0, 1) | Roommates, college students | "Fair rotation" | Overdue alerts | Points, leaderboards | 3-day trial, then $2.99/mo (up to 5) | QR code |
+| Chore Chores (no rating yet) | Couples, families, roommates | **Auto-assigns to whoever did least** | **"Reminders from the app instead of from each other"** | Optional | Free alone; **trial then paid to invite a household** (up to 10) | Email invite |
+| Housy (4.6, 120) | Adults, kids, roommates | Not stated | Personal reminders | Points | Free + IAP | Not stated |
+| BoBo (4.2, 14) | Roommates | Not stated | Not stated | Not stated | Free | Not stated |
+| YurUp! (3.0, 2) | Roommates | "Fair chores" | Not stated | Voting with penalties | Free + IAP; $6.99/mo | Not stated |
+
+### What this changes
+
+**The earlier hypothesis was too strong and is withdrawn.** I wrote that no app seems built around passing the turn without a conversation. Two listings come close: Chore Chores sells "reminders from the app instead of from each other", and WeDivvy notifies people when a chore is done and by whom. Flatastic nudges people when it's their turn. So "the app speaks so you don't have to" is **not** unique. The specific "you're up next" message sent when someone finishes is not stated by any listing, but that is a thin difference to build a product on.
+
+**What the listings do suggest** (still hypotheses until tested):
+1. **Cost and friction land on the housemates.** Of the five with clear pricing, Chore Chores, Besties and WeDivvy put inviting the house behind a trial or a paid plan (WeDivvy's housemate plan is $19.99/mo). For a student house splitting rent that is a real barrier.
+2. **Joining is email or QR at best.** Where it is stated, it is an email invite or a QR code. A single link with a guest option (no account, no download) is rarer.
+3. **Competition is common but not universal.** Sweepy, Besties and Housy use points and leaderboards. Flatastic says "without keeping score". So non-competitive is not unique either.
+4. **Most are built for families or couples.** Roommates are named in 6 of 8, but few say anything about rented or student houses specifically.
+
+### Revised working gap (hypothesis)
+
+> Existing apps already do chore rotation and reminders. For **peers in rented houses, especially students**, the barrier may be less the feature and more the **cost and effort of getting everyone in**: a paywall to invite the house, accounts, installs. TidyMate's difference may be **a free, one-link, no-account way to get a whole house on the same page**, with the turn passed in the app's voice.
+
+This is unproven. It needs the interviews.
+
+### Next
+- Interviews (5 people in Irish rented or student houses): how they agree chores now, which apps they have tried and why they stopped, whether paying or signing up was the reason, what happens when someone is "up".
+- Read 1 and 2 star reviews for Flatastic, Sweepy and WeDivvy to see why people stop.
