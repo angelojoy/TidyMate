@@ -53,3 +53,48 @@ Evidence gathered for design decisions, with sources and limits. Phase 6's compe
 - OurHome and Nipto: points and rewards, family-leaning.
 
 Sources: [visionvix roommate apps](https://visionvix.com/best-roommate-apps/), [top10 household chore apps](https://www.top10.com/household-chore-apps), [habitbox chore app](https://habitbox.app/blog/chore-app), [heynori family chore apps](https://heynori.com/article/family-operations-system/best-family-chore-apps).
+
+## 2026-12-13: Desk research on the gap (what problem is TidyMate solving that others don't?)
+
+**Question:** what is the real problem in shared houses, and what do existing chore apps leave unsolved?
+
+**Method:** 9 web searches (2026-12-13), reading App Store listings, a government survey, university theses and two articles. Plus the owner's own experience of Irish rented and student houses (n=1, firsthand, not independent evidence).
+
+### What the evidence says
+
+| Finding | Source | Strength |
+|---|---|---|
+| **49% of Irish adults sharing with unrelated housemates sometimes or often disagree about chores.** 45% about having people over, 42% about noise. Only 52% have a housemate they can count on in a serious personal problem. | [CSO Pulse Survey, Life at Home 2021](https://www.cso.ie/en/releasesandpublications/fp/fp-pslhrlpla/pulsesurvey-lifeathome2021rentersloneparentsandadultslivingaloneorwithaparent/respondentswhosharerentedaccommodationwithunrelatedhousemates) | Strong: national statistics. Covers all sharers, not only students |
+| 83% of UK sharers have disagreements with housemates; 60% argue over who cleans (n=2,001). | [Nationwide poll, 2019](https://www.nationwide.co.uk/media/news/house-share-from-hell-brits-reveal-lack-of-sharing-leads-to-housemate-squabbles) | Weak: bank marketing poll, UK |
+| Chores are described as the main source of conflict in young adults' shared housing, citing older studies (Baum 1986, Mause 2008, not checked). | [Massey University paper](https://mro.massey.ac.nz/bitstreams/8f00dc5d-ccc2-4b16-b334-20ca2bf3bbf9/download), [Clark et al.](https://www.psychology.org.nz/application/files/8115/9538/4266/Clark_et_al_4-13.pdf) | Medium: New Zealand, second-hand citation |
+| In mixed-gender student houses (n=150), women carried a disproportionate physical and mental share and saw housework as stress more often. | [Durham thesis](https://etheses.durham.ac.uk/id/eprint/15629/1/DRAPPER001066365.pdf) | Medium: one thesis, UK |
+| **Most chore apps have one person assign tasks to everyone else, which puts the burden on that one person.** | [MIT Technology Review, 2022](https://www.technologyreview.com/2022/05/10/1051954/chore-apps/amp/) | Medium: journalism |
+| Apps can fail when treated as the fix for an imbalance: "the apps became a symptom of the problem". | [MIT Sloan Management Review](https://sloanreview.mit.edu/article/hacking-inequality-at-home) | Medium: interviews with couples, not housemates |
+| Guidance from universities: agree house rules early and keep a rota. | [UCL](https://www.ucl.ac.uk/news/2015/nov/3-tips-overcoming-challenges-communal-living), [Loughborough](https://lboro.ac.uk/services/student-services/topics/renting-off-campus-housemate-disputes/) | Advice, not evidence |
+| 75% of 512 international students shared a room with someone; 54% said the housing crisis hurt their mental health. | [Irish Times on ICOS survey](https://www.irishtimes.com/ireland/education/2022/10/26/international-students-lift-the-lid-on-rental-accommodation-crisis) | Weak for us: self-selected, international students |
+
+### How existing apps handle it (from listings only)
+
+- Most are built around **a plan and reminders** ([Apartment Therapy on Dwell](https://www.apartmenttherapy.com/dwell-roommates-app-36817533): chores go undone "because of a lack of organization"), **points and games**, or **bills and shopping** ([Flatastic](https://apps.apple.com/us/app/flatastic-manage-your-home/id840810742)).
+- Free tiers cap house size: HomeHero lists up to 4 members free (20 on Premium); Besties up to 5. Joining by code or QR is common, so "no sign-up, join by link" alone is **not** unique.
+- No listing I read frames the product around **passing the turn to a peer without a conversation**. This is an absence in what I read, not proof that none exists.
+
+### What this does NOT show
+
+- No evidence yet from **students or renters in Ireland who use a chore app**, or why people stop using one. Searches for abandonment threads (Reddit and similar) found nothing usable.
+- No review analysis: 1-star reviews of competitors were not read, because the aggregators did not return them.
+- Typical house size in Irish shares: not found. The CSO survey does not say.
+- Listings change; features may be out of date.
+
+### A working gap (a hypothesis, not a finding)
+
+> People in shared rented houses already disagree about chores (about half, in Ireland), and the problem is partly that **saying "it's your turn" feels awkward between equals**. Most apps give one person the job of setting up and policing a plan, or turn it into a competition. Nobody is the manager in a house of peers.
+
+If true, TidyMate's difference is **the handoff**: finish a chore, the app tells the next person it's their turn, with no admin, no ranking and no confrontation.
+
+### To turn the hypothesis into evidence (taste.md steps 1 and 2)
+
+1. **Feature matrix** of 8 to 10 competitors: who sets up, how turns pass, whether a nudge exists, cap on members, free tier, how a housemate joins. Checked from the apps themselves.
+2. **Read 1 and 2 star reviews** for the top apps.
+3. **5 short interviews** with people in Irish rented or student houses: how chores are agreed today, what they have tried, what stops it working, and what they say when it's someone's turn.
+4. Then write the problem statement.
