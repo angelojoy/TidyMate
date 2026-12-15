@@ -138,3 +138,9 @@ Newest first. Each entry: what was decided, why, and what was rejected. These ar
 **Why:** web research (`docs/RESEARCH.md`, round 2) found the best-supported gap is a kind way to say "it's your turn" and to say "I can't". Notifications make people defensive, and one developer's roommate-bot spec reached the same principles (private nudge, never shame the group, swap). TidyMate had the handoff but no way to pass. Four people was never researched; Irish house shares are often larger.
 **Rejected:** choosing the recipient each time (one more tap, and awkward choosing is the problem); posting to the group (shaming); forking an open-source app (they need a server).
 **Not yet proven:** no one has used it. The gap is from desk research only.
+
+## 2026-12-15: Call it an MVP and publish the gaps in the case study
+
+**What:** the case study says plainly that TidyMate is a working MVP, ready for a first test with one real house, not a public launch. Section 09 lists each known gap (testing, measurement, privacy policy and terms, error logging, rules emulator tests, database region, abuse protection, in-app browser sign-in, competitor claims from listings) with a plan.
+**Why:** `taste.md` says every claim needs data. Naming what is unproven is more credible than hiding it, and it matches what is true.
+**Rejected:** claiming the product is launch-ready; leaving the gaps out.
