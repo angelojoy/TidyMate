@@ -1,0 +1,16 @@
+/* Shared by privacy.html and terms.html. Uses tokens.css only. */
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--color-background-default);color:var(--color-text-primary);font:var(--text-body)/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:var(--space-6) var(--space-4) 64px}
+a{color:var(--color-primary-main)}
+.back{display:inline-block;margin-bottom:var(--space-5);color:var(--color-text-secondary);font-size:var(--text-small);font-weight:600;text-decoration:none}
+.back:hover{color:var(--color-text-primary)}
+h1{font-family:var(--font-display);font-size:var(--text-display);line-height:1.08;letter-spacing:-.025em;font-weight:750;margin-bottom:var(--space-2)}
+h2{font-family:var(--font-display);font-size:var(--text-subheading);font-weight:650;letter-spacing:-.01em;margin:32px 0 var(--space-2)}
+p,li{color:var(--color-text-primary)}
+p+p{margin-top:var(--space-3)}
+ul{margin:var(--space-2) 0 0 var(--space-5)}
+li{margin-top:6px}
+.meta{color:var(--color-text-secondary);font-size:var(--text-small)}
+.box{margin-top:var(--space-5);padding:var(--space-4);border:1.5px solid var(--color-text-primary);border-radius:var(--radius-xl);box-shadow:var(--shadow-card);background:var(--color-background-paper)}

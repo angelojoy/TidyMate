@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-15 — 06 Deploy readiness (privacy, terms, in-app browser warning)
+- **What we did:** wrote privacy and terms pages, a consent line on sign-in, and an in-app browser warning.
+- **Why:** closing the biggest launch gaps the case study lists.
+- **What we learned:** Google blocks sign-in in embedded browsers on its own page, so the app cannot catch it as an error and has to detect the browser first.
+- **Tools used / where AI helped (and what a human verified):** Claude drafted the pages and code; Firebase's documented error codes were checked. A lawyer has not reviewed the legal text.
+- **Artifacts saved in:** `privacy.html`, `terms.html`, `legal.css`, `docs/DECISIONS.md`
+
 ## 2026-12-13 — 01 Research and 02 Gap (desk research only), then a feature
 - **What we did:** two rounds of web research (CSO survey, 8 competitor listings, open-source apps, MIT Technology Review, vendor blogs), then built "Pass my turn" and raised the house size to six.
 - **Why:** no interviews were possible, so the gap came from desk research, with strength noted per source.

@@ -70,7 +70,9 @@ You learn: how to plan and run a small usability test and turn findings into cha
 - [ ] B. Owner steps: enable Google sign-in, deploy rules, add authorised domain, then push (see the end-of-session notes)
 - [ ] B. Run the rules against the Firebase emulator (needs Java)
 - [ ] C. Onboarding and invite visuals, in-app-browser warning, house switcher, member photos
-- [ ] D. PWA  - [ ] E. Push nudges (needs Blaze plan)  - [ ] F. Launch hardening
+- [x] F (part): privacy policy and terms (plain-language drafts), consent note, in-app browser warning (2026-12-15)
+- [ ] F (rest): error logging, measurement decision, rules on the emulator, database region, App Check, budget alert, legal review
+- [ ] D. PWA  - [ ] E. Push nudges (needs Blaze plan)
 
 ## Phase 6: Case study
 

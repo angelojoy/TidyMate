@@ -144,3 +144,10 @@ Newest first. Each entry: what was decided, why, and what was rejected. These ar
 **What:** the case study says plainly that TidyMate is a working MVP, ready for a first test with one real house, not a public launch. Section 09 lists each known gap (testing, measurement, privacy policy and terms, error logging, rules emulator tests, database region, abuse protection, in-app browser sign-in, competitor claims from listings) with a plan.
 **Why:** `taste.md` says every claim needs data. Naming what is unproven is more credible than hiding it, and it matches what is true.
 **Rejected:** claiming the product is launch-ready; leaving the gaps out.
+
+## 2026-12-15: Privacy policy, terms, consent note and in-app browser warning
+
+**What:** `privacy.html` and `terms.html` (plain language, linked from the House tab and from a "By continuing you accept..." line on sign-in screens). Welcome and the invite screen warn when the page seems to be inside another app's browser, with a Copy link button; the guest option stays available.
+**Why:** the app stores names and Google sign-in details and EU data law applies; invite links arrive through chat apps where Google refuses sign-in.
+**Rejected:** disabling the Google button in detected in-app browsers (a wrong guess would lock people out); asking for a contact email on the page (contact goes through angelojoy.com).
+**Not verified:** the policy and terms are my plain-language drafts, not legal advice. The in-app check reads the browser's identity string and was tested only with a forced flag. I did not test inside WhatsApp or Instagram. The database region is still unconfirmed and is not stated in the policy.

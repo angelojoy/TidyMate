@@ -41,3 +41,6 @@ Reopen with a saved house → Today. After clearing browser storage the phone fo
 Start: a chore assigned to you, in a house of two or more. Open the chore → "Pass my turn to <next person>" → confirmation "Now with <name>" → Tell <name> (opens the share sheet with a private message) or Done. Undo is on the confirmation.
 Expect: the chore moves to the next person, due date unchanged. Nothing is posted to the group.
 Fails: single-person house (button hidden), someone else's chore (shows Nudge instead).
+
+## 8. Sign-in from a chat app's built-in browser
+Start: tap an invite link inside WhatsApp, Instagram or similar. Expect: Welcome or the invite screen shows "Opened inside another app?" with a Copy link button; Continue as guest works. Check with `?inapp` to force the warning. Not yet tried inside a real chat app.

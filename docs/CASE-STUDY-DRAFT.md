@@ -153,12 +153,12 @@ This is a working MVP built to learn from. It is ready for a first test with one
 |---|---|---|
 | **No testing with real people** | I cannot yet say it works for anyone | Test with one real house, then measure |
 | **No measurement** | The brief says no tracking, but proof needs evidence | Decide a privacy-respecting way to measure |
-| **No privacy policy or terms** | I store names and Google sign-in details, and EU data law applies | Write both before any public launch |
+| **Privacy policy and terms: plain-language drafts only** | I store names and Google sign-in details, and EU data law applies | Have them reviewed by someone qualified before any public launch |
 | **No error logging** | If someone gets stuck, I would not know | Add basic logging without tracking people |
 | **Security rules never run on a test emulator** | I tested them myself, not against an attacker | Run them on the Firebase emulator |
 | **Database region not confirmed** | Where data lives matters under EU rules | Check and document it |
 | **No abuse protection or budget alert** | A script could fill the free tier | Turn on App Check and a budget alert |
-| **Google sign-in fails in some chat apps' built-in browsers** | Invite links arrive in chat apps, so people could get stuck | Detect it and point to guest or the browser |
+| **Google sign-in fails in some chat apps' built-in browsers** | Invite links arrive in chat apps, so people could get stuck | Warning and "copy link" built. Detection guessed from the browser's identity string, not yet tried inside a real chat app |
 | **Competitor claims come from listings** | I did not use the apps | Test the closest two in real use |
 
 **Why call it an MVP:** it takes the riskiest idea (a kind handoff in a free, one-link app) to a state where real housemates can try it, and it is honest about what is not yet proven.
